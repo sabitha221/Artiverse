@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DrawHub - Online Art Community & Portfolio Platform</title>
+  <meta name="description" content="DrawHub is an online community platform for artists to upload, store, display, and share their drawings and digital artwork.">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-paintbrush"></i></div>
+        Draw<span>Hub</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active" data-view="home">Home</a></li>
+        <li><a href="#explore" class="nav-link" data-view="explore">Explore</a></li>
+        <li><a href="#upload" class="nav-link" data-view="upload">Upload</a></li>
+        <li><a href="#community" class="nav-link" data-view="community">Community</a></li>
+        <li><a href="#dashboard" class="nav-link" data-view="dashboard" id="dashboard-nav-link" style="display: none;">Dashboard</a></li>
+      </ul>
+
+      <div class="nav-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="global-search-input" placeholder="Search drawings by title or category...">
+      </div>
+
+      <div class="nav-right">
+        <button id="theme-toggle-btn" class="btn-icon" title="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <div id="auth-buttons" class="nav-auth-group">
+          <button class="btn btn-outline" onclick="app.showAuthModal('login')">Log In</button>
+          <button class="btn btn-gold" onclick="app.showAuthModal('register')">Join DrawHub</button>
+        </div>
+
+        <div id="user-menu" class="nav-user-group" style="display: none;">
+          <div class="user-avatar-btn" onclick="app.navigateTo('dashboard')">
+            <img id="nav-user-avatar" src="" alt="User Avatar">
+            <span id="nav-user-name" class="user-name">Artist</span>
+          </div>
+          <button class="btn-icon" onclick="app.logout()" title="Logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content View Container -->
+  <main class="container" style="flex: 1; padding-top: 30px; padding-bottom: 60px;">
+
+    <!-- 1. LANDING / HOME VIEW -->
+    <section id="view-home" class="view-section active">
+      <div class="hero">
+        <div class="hero-grid">
+          <div class="hero-text-content">
+            <div class="hero-badge">
+              <i class="fa-solid fa-sparkles"></i> Next-Gen Platform for Artists
+            </div>
+            <h1 class="hero-title">
+              Upload, Store & Share Your <span class="gold-text">Digital Masterpieces</span>
+            </h1>
+            <p class="hero-subtitle">
+              Join digital artists, illustrators, and 3D creators on DrawHub. Store your portfolio in high resolution, build your brand, and connect with a global community.
+            </p>
+            <div class="hero-ctas">
+              <button class="btn btn-gold" onclick="app.navigateTo('upload')">
+                <i class="fa-solid fa-palette"></i> Start Creating
+              </button>
+              <button class="btn btn-outline" onclick="app.navigateTo('explore')">
+                <i class="fa-solid fa-compass"></i> Explore Gallery
+              </button>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-item">
+                <h3>14,800+</h3>
+                <p>Artworks Shared</p>
+              </div>
+              <div class="stat-item">
+                <h3>5,200+</h3>
+                <p>Active Creators</p>
+              </div>
+              <div class="stat-item">
+                <h3>120K+</h3>
+                <p>Monthly Likes</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-graphic-card">
+            <img src="/static/images/art_neon_samurai.jpg" alt="Featured Hero Artwork">
+            <div class="hero-floating-badge">
+              <div class="artist-meta" style="display: flex; align-items: center; gap: 12px;">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sabitha" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--gold-primary);" alt="Sabitha">
+                <div>
+                  <h4 style="font-size: 0.95rem; font-weight: 700; color: white;">Neon R15 Superbike Study</h4>
+                  <p style="font-size: 0.8rem; color: var(--text-muted);">by @Sabitha • Digital Art</p>
+                </div>
+              </div>
+              <span style="background: var(--gold-gradient); color: black; font-weight: 800; font-size: 0.8rem; padding: 4px 10px; border-radius: 12px;">
+                🔥 Trending #1
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Artworks Section -->
+      <div style="margin-top: 60px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+          <div>
+            <h2 style="font-size: 1.8rem; font-weight: 800;">Featured Artworks</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">Handpicked showcase from top community creators</p>
+          </div>
+          <button class="btn btn-outline" onclick="app.navigateTo('explore')">View All <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div id="home-featured-grid" class="artwork-grid">
+          <!-- Dynamically Rendered -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EXPLORE GALLERY VIEW -->
+    <section id="view-explore" class="view-section">
+      <div style="margin-bottom: 30px;">
+        <h1 style="font-size: 2.4rem; font-weight: 900; margin-bottom: 8px;">Explore Masterpieces</h1>
+        <p style="color: var(--text-muted);">Discover inspiring drawings, concept art, and digital paintings across categories.</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="category-pills" id="category-pills">
+          <button class="pill active" data-category="All">All Categories</button>
+          <button class="pill" data-category="Digital Art">🎨 Digital Art</button>
+          <button class="pill" data-category="Anime & Manga">⛩️ Anime & Manga</button>
+          <button class="pill" data-category="Concept Art">🌌 Concept Art</button>
+          <button class="pill" data-category="Pencil Sketches">✏️ Pencil Sketches</button>
+          <button class="pill" data-category="3D Render">🧊 3D Render</button>
+          <button class="pill" data-category="Oil & Acrylic">🖌️ Oil & Acrylic</button>
+          <button class="pill" data-category="Cyberpunk">⚡ Cyberpunk</button>
+        </div>
+      </div>
+
+      <div id="explore-artwork-grid" class="artwork-grid">
+        <!-- Dynamically Rendered Masonry Grid -->
+      </div>
+    </section>
+
+    <!-- 3. UPLOAD DRAWING VIEW -->
+    <section id="view-upload" class="view-section">
+      <div class="upload-container">
+        <div style="text-align: center; margin-bottom: 30px;">
+          <h1 style="font-size: 2.2rem; font-weight: 800;">Upload Artwork</h1>
+          <p style="color: var(--text-muted);">Share your drawing with the DrawHub creator community</p>
+        </div>
+
+        <form id="upload-form" onsubmit="app.handleUploadSubmit(event)">
+          <div class="dropzone" id="upload-dropzone" onclick="document.getElementById('upload-file-input').click()">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 6px;">Drag & Drop artwork image here</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Supports JPG, JPEG, PNG (Max 16MB)</p>
+            <input type="file" id="upload-file-input" accept="image/png, image/jpeg, image/jpg" style="display: none;" onchange="app.handleFilePreview(this)">
+            <img id="upload-preview-img" class="preview-box" alt="Preview Image" style="margin-top: 16px;">
+          </div>
+
+          <div class="form-group">
+            <label for="upload-title">Drawing Title *</label>
+            <input type="text" id="upload-title" class="form-input" placeholder="e.g. Cyberpunk Neon Knight" required>
+          </div>
+
+          <div class="form-group">
+            <label for="upload-category">Category *</label>
+            <select id="upload-category" class="form-select">
+              <option value="Digital Art">Digital Art</option>
+              <option value="Anime & Manga">Anime & Manga</option>
+              <option value="Concept Art">Concept Art</option>
+              <option value="Pencil Sketches">Pencil Sketches</option>
+              <option value="3D Render">3D Render</option>
+              <option value="Oil & Acrylic">Oil & Acrylic</option>
+              <option value="Cyberpunk">Cyberpunk</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="upload-description">Description</label>
+            <textarea id="upload-description" class="form-textarea" rows="4" placeholder="Tell the story behind your creation..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-gold" style="width: 100%; padding: 14px; font-size: 1.05rem;">
+            <i class="fa-solid fa-paper-plane"></i> Publish Artwork
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. DASHBOARD & PROFILE VIEW -->
+    <section id="view-dashboard" class="view-section">
+      <div id="profile-header-card" class="profile-header">
+        <img id="dash-user-avatar" src="" class="profile-avatar-large" alt="Avatar">
+        <div style="flex: 1;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
+            <div>
+              <h1 id="dash-user-fullname" style="font-size: 2rem; font-weight: 800;">Artist Name</h1>
+              <p id="dash-user-handle" style="color: var(--gold-primary); font-weight: 600; font-size: 0.95rem;">@username</p>
+            </div>
+            <button class="btn btn-outline" onclick="app.openEditProfileModal()"><i class="fa-solid fa-pen-to-square"></i> Edit Profile</button>
+          </div>
+
+          <p id="dash-user-bio" style="color: var(--text-muted); margin-top: 10px; font-size: 0.95rem;">Artist bio loading...</p>
+
+          <div class="profile-stats-grid">
+            <div><strong id="stat-drawings" style="font-size: 1.3rem; color: var(--gold-primary);">0</strong> <span style="color: var(--text-dim); font-size: 0.85rem;">Artworks</span></div>
+            <div><strong id="stat-likes" style="font-size: 1.3rem; color: var(--text-main);">0</strong> <span style="color: var(--text-dim); font-size: 0.85rem;">Total Likes</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Tabs -->
+      <div class="filter-bar" style="margin-bottom: 24px;">
+        <div class="category-pills">
+          <button class="pill active">My Drawings</button>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="app.navigateTo('upload')"><i class="fa-solid fa-plus"></i> New Upload</button>
+      </div>
+
+      <!-- Tab Content 1: My Drawings -->
+      <div id="dash-tab-my-drawings" class="dash-tab-pane">
+        <div id="my-drawings-grid" class="artwork-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. COMMUNITY VIEW -->
+    <section id="view-community" class="view-section">
+      <div style="margin-bottom: 30px;">
+        <h1 style="font-size: 2.4rem; font-weight: 900; margin-bottom: 8px;">DrawHub Community</h1>
+        <p style="color: var(--text-muted);">Creator inspirations & artist spotlights.</p>
+      </div>
+
+      <div id="community-drawings-grid" class="artwork-grid">
+        <!-- Rendered Dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Artwork Detail Modal Overlay -->
+  <div id="artwork-modal" class="modal-overlay" onclick="if(event.target === this) app.closeArtworkModal()">
+    <div class="modal-content">
+      <button class="modal-close-btn" onclick="app.closeArtworkModal()"><i class="fa-solid fa-xmark"></i></button>
+
+      <div class="artwork-preview-panel">
+        <img id="modal-art-image" src="" alt="Artwork Large View">
+      </div>
+
+      <div class="artwork-info-panel">
+        <div class="artist-header">
+          <div class="artist-user-info">
+            <img id="modal-artist-avatar" src="" alt="Artist">
+            <div>
+              <h3 id="modal-artist-name" style="font-size: 1.1rem; font-weight: 700;">Artist Name</h3>
+              <p id="modal-artist-handle" style="font-size: 0.85rem; color: var(--gold-primary);">@username</p>
+            </div>
+          </div>
+          <div id="modal-owner-actions" style="display: none; gap: 8px;">
+            <button class="btn btn-outline btn-sm" onclick="app.openEditDrawingModal()"><i class="fa-solid fa-pen"></i> Edit</button>
+            <button class="btn btn-outline btn-sm" style="color: #FF2E93; border-color: rgba(255,46,147,0.4);" onclick="app.handleDeleteDrawing()"><i class="fa-solid fa-trash"></i> Delete</button>
+          </div>
+        </div>
+
+        <div>
+          <h2 id="modal-art-title" style="font-size: 1.6rem; font-weight: 800; margin-bottom: 8px;">Artwork Title</h2>
+          <p id="modal-art-desc" style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 12px;">Description...</p>
+        </div>
+
+        <div style="display: flex; gap: 12px; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 14px 0;">
+          <button id="modal-like-btn" class="btn btn-outline" onclick="app.handleModalLike()">
+            <i class="fa-solid fa-heart" id="modal-like-icon"></i> <span id="modal-like-count">0</span> Likes
+          </button>
+          <a id="modal-download-btn" href="" download class="btn btn-outline" title="Download Image"><i class="fa-solid fa-download"></i> Download</a>
+        </div>
+
+        <!-- Comments Section -->
+        <div class="comments-section">
+          <h4 style="font-size: 1rem; font-weight: 700;">Comments (<span id="modal-comments-count">0</span>)</h4>
+
+          <div class="comment-list" id="modal-comment-list">
+            <!-- Dynamically Rendered -->
+          </div>
+
+          <form id="comment-form" onsubmit="app.handleCommentSubmit(event)" style="display: flex; gap: 10px; margin-top: auto;">
+            <input type="text" id="comment-input" class="form-input" placeholder="Write a comment..." required>
+            <button type="submit" class="btn btn-gold"><i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal Overlay -->
+  <div id="auth-modal" class="modal-overlay" onclick="if(event.target === this) app.closeAuthModal()">
+    <div style="background: var(--bg-surface); border-radius: var(--radius-lg); border: 1px solid var(--border-color); max-width: 440px; width: 100%; padding: 36px; position: relative;">
+      <button class="modal-close-btn" onclick="app.closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
+
+      <div style="text-align: center; margin-bottom: 24px;">
+        <div class="logo-icon" style="margin: 0 auto 12px; width: 44px; height: 44px; font-size: 1.4rem;"><i class="fa-solid fa-paintbrush"></i></div>
+        <h2 id="auth-modal-title" style="font-size: 1.8rem; font-weight: 800;">Welcome to DrawHub</h2>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" onsubmit="app.handleLogin(event)">
+        <div class="form-group">
+          <label>Email or Username</label>
+          <input type="text" id="login-input" class="form-input" placeholder="Sabitha or sabitha@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" class="form-input" placeholder="r15 lover" required>
+        </div>
+        <div class="form-group" style="display: flex; align-items: center; gap: 8px;">
+          <input type="checkbox" id="login-remember" checked style="accent-color: var(--gold-primary);">
+          <label for="login-remember" style="margin: 0; font-size: 0.85rem; cursor: pointer;">Remember Me</label>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width: 100%; padding: 12px; margin-top: 10px;">Log In</button>
+        <p style="text-align: center; margin-top: 16px; font-size: 0.85rem; color: var(--text-muted);">
+          Don't have an account? <a href="#" onclick="app.switchAuthMode('register')" style="color: var(--gold-primary); font-weight: 600;">Sign Up</a>
+        </p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" onsubmit="app.handleRegister(event)" style="display: none;">
+        <div class="form-group">
+          <label>Username *</label>
+          <input type="text" id="reg-username" class="form-input" placeholder="Sabitha" required>
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="reg-email" class="form-input" placeholder="sabitha@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Password *</label>
+          <input type="password" id="reg-password" class="form-input" placeholder="••••••••" required>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password *</label>
+          <input type="password" id="reg-confirm-password" class="form-input" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width: 100%; padding: 12px; margin-top: 10px;">Create Account</button>
+        <p style="text-align: center; margin-top: 16px; font-size: 0.85rem; color: var(--text-muted);">
+          Already a member? <a href="#" onclick="app.switchAuthMode('login')" style="color: var(--gold-primary); font-weight: 600;">Log In</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Footer -->
+  <footer style="background: var(--bg-surface); border-top: 1px solid var(--border-color); padding: 40px 0; margin-top: auto;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+      <div class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-paintbrush"></i></div>
+        Draw<span>Hub</span>
+      </div>
+      <p style="color: var(--text-dim); font-size: 0.9rem;">&copy; 2026 DrawHub. Built with Flask, SQLAlchemy & Flask-Login.</p>
+    </div>
+  </footer>
+
+  <!-- App Client Script -->
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
